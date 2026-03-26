@@ -158,7 +158,8 @@ GRANT ALL ON DATABASE TEAMWORK_DB TO ROLE FIVETRAN_ROLE;
 
 ```bash
 # Clone the repo
-git clone https://github.com/<your-username>/teamwork-snowflake-pipeline.git
+git clone https://github.com/LakshmiTatavarty/Unified-Project-Management-Pipeline.git
+
 cd teamwork-snowflake-pipeline
 
 # Install dbt-snowflake
@@ -228,7 +229,7 @@ Separating concerns across layers ensures raw data is always preserved for repro
 
 ## Author
 
-**[Your Name]**
+**Lakshmi**
 Senior Data Engineer
 [LinkedIn](https://linkedin.com/in/yourprofile) · [GitHub](https://github.com/yourusername) · [Portfolio](https://yoursite.com)
 

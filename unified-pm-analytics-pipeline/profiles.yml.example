@@ -1,0 +1,29 @@
+# Copy this file to ~/.dbt/profiles.yml and fill in your Snowflake credentials
+# NEVER commit the real profiles.yml to source control
+
+unified_pm_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "<your_snowflake_account>"       # e.g. xy12345.us-east-1
+      user: "<your_snowflake_user>"
+      password: "<your_snowflake_password>"     # or use authenticator: externalbrowser
+      role: "<your_role>"                       # e.g. TRANSFORMER_ROLE
+      database: UNIFIED_PM_DB
+      warehouse: TRANSFORM_WH
+      schema: dbt_dev                           # personal dev schema
+      threads: 4
+      client_session_keep_alive: false
+
+    prod:
+      type: snowflake
+      account: "<your_snowflake_account>"
+      user: "<your_snowflake_user>"
+      password: "<your_snowflake_password>"
+      role: "<your_role>"
+      database: UNIFIED_PM_DB
+      warehouse: TRANSFORM_WH
+      schema: marts
+      threads: 8
+      client_session_keep_alive: false

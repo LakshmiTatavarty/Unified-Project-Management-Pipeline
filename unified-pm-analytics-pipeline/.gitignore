@@ -1,0 +1,31 @@
+# dbt
+target/
+dbt_packages/
+logs/
+profiles.yml          # NEVER commit — use profiles.yml.example
+
+# Fivetran connector
+fivetran_connector/config.json   # NEVER commit — use config.sample.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Secrets
+*.env
+.env.*
+secrets/
+credentials/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.iml

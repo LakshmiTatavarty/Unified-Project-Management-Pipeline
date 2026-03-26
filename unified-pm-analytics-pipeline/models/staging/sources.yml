@@ -1,0 +1,167 @@
+version: 2
+
+sources:
+
+  # ── Teamwork (Fivetran native connector) ───────────────────
+  - name: teamwork
+    description: "Raw Teamwork data loaded by Fivetran native connector"
+    database: UNIFIED_PM_DB
+    schema: TEAMWORK
+    freshness:
+      warn_after: {count: 12, period: hour}
+      error_after: {count: 24, period: hour}
+    loaded_at_field: _fivetran_synced
+
+    tables:
+      - name: project
+        description: "All projects in Teamwork"
+        columns:
+          - name: id
+            description: "Primary key — Teamwork project ID"
+            tests: [unique, not_null]
+          - name: name
+            tests: [not_null]
+          - name: status
+            tests:
+              - accepted_values:
+                  values: ['active', 'archived', 'deleted', 'on_hold']
+          - name: company_id
+          - name: created_on
+          - name: last_changed_on
+          - name: _fivetran_deleted
+          - name: _fivetran_synced
+
+      - name: task
+        description: "All tasks across all projects"
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: project_id
+            tests: [not_null]
+          - name: task_list_id
+          - name: assignee_id
+          - name: status
+          - name: priority
+          - name: due_date
+          - name: completed_on
+          - name: created_on
+          - name: _fivetran_deleted
+          - name: _fivetran_synced
+
+      - name: time_entry
+        description: "All time logs recorded in Teamwork"
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: project_id
+            tests: [not_null]
+          - name: task_id
+          - name: person_id
+            tests: [not_null]
+          - name: date
+          - name: hours
+          - name: minutes
+          - name: is_billable
+          - name: description
+          - name: _fivetran_deleted
+          - name: _fivetran_synced
+
+      - name: person
+        description: "Users/people in Teamwork"
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: first_name
+          - name: last_name
+          - name: email_address
+          - name: company_id
+          - name: _fivetran_deleted
+          - name: _fivetran_synced
+
+      - name: company
+        description: "Companies/clients in Teamwork"
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: name
+          - name: _fivetran_deleted
+          - name: _fivetran_synced
+
+      - name: milestone
+        description: "Milestones across projects"
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: project_id
+            tests: [not_null]
+          - name: title
+          - name: deadline
+          - name: completed
+          - name: completed_on
+          - name: _fivetran_deleted
+          - name: _fivetran_synced
+
+  # ── MyIntervals (Fivetran custom connector) ─────────────────
+  - name: myintervals
+    description: "Raw MyIntervals data loaded by custom Fivetran connector"
+    database: UNIFIED_PM_DB
+    schema: MYINTERVALS
+    freshness:
+      warn_after: {count: 12, period: hour}
+      error_after: {count: 24, period: hour}
+    loaded_at_field: _fivetran_synced
+
+    tables:
+      - name: project
+        description: "Projects in MyIntervals"
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: title
+          - name: clientid
+          - name: status
+          - name: budget
+          - name: _fivetran_synced
+
+      - name: task
+        description: "Tasks in MyIntervals"
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: projectid
+            tests: [not_null]
+          - name: title
+          - name: worktypeid
+          - name: _fivetran_synced
+
+      - name: time
+        description: "Time entries in MyIntervals"
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: projectid
+            tests: [not_null]
+          - name: taskid
+          - name: personid
+          - name: dateinterval
+          - name: time
+          - name: billable
+          - name: _fivetran_synced
+
+      - name: person
+        description: "Users in MyIntervals"
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: firstname
+          - name: lastname
+          - name: username
+          - name: _fivetran_synced
+
+      - name: client
+        description: "Clients in MyIntervals"
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: name
+          - name: _fivetran_synced

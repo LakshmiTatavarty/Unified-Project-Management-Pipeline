@@ -1,0 +1,16 @@
+{
+  "_comment": "This is a sample configuration file. Copy to config.json and fill in real values. Never commit config.json to source control.",
+
+  "api_key": "<your_myintervals_api_key>",
+
+  "fivetran": {
+    "connector_id": "<your_fivetran_connector_id>",
+    "destination_schema": "myintervals",
+    "sync_frequency_minutes": 360
+  },
+
+  "sync": {
+    "full_refresh_tables": ["person", "client"],
+    "incremental_tables":  ["project", "task", "time"]
+  }
+}

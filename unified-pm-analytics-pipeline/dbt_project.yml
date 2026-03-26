@@ -1,0 +1,34 @@
+name: 'unified_pm_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'unified_pm_analytics'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+docs-paths: ["docs"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  unified_pm_analytics:
+    staging:
+      +schema: staging
+      +materialized: view
+      +tags: ["staging"]
+    marts:
+      +schema: marts
+      +materialized: table
+      +tags: ["marts"]
+
+vars:
+  # Source schema names (Fivetran-managed)
+  teamwork_schema: "teamwork"
+  myintervals_schema: "myintervals"
+
+  # Date spine / lookback window
+  start_date: "2023-01-01"

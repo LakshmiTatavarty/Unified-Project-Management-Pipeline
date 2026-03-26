@@ -1,0 +1,83 @@
+version: 2
+
+models:
+
+  - name: fct_time_entries
+    description: >
+      Unified time log fact table combining entries from Teamwork and MyIntervals.
+      Grain: one row per time entry per source system.
+      Use source_system to filter per tool or aggregate across both for total hours.
+    columns:
+      - name: time_entry_key
+        description: "Surrogate key — hash of source_system + source_time_entry_id"
+        tests: [unique, not_null]
+      - name: source_system
+        description: "Origin system: 'teamwork' or 'myintervals'"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['teamwork', 'myintervals']
+      - name: source_time_entry_id
+        tests: [not_null]
+      - name: source_project_id
+        tests: [not_null]
+      - name: hours_logged
+        description: "Decimal hours for this entry"
+        tests: [not_null]
+      - name: billable_hours
+        description: "Hours if billable, else 0"
+      - name: non_billable_hours
+        description: "Hours if non-billable, else 0"
+      - name: logged_date
+        tests: [not_null]
+      - name: is_billable
+        tests: [not_null]
+
+  - name: dim_projects
+    description: >
+      Unified project dimension combining Teamwork and MyIntervals projects.
+      Grain: one row per project per source system.
+    columns:
+      - name: project_key
+        description: "Surrogate key — hash of source_system + source_project_id"
+        tests: [unique, not_null]
+      - name: source_system
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['teamwork', 'myintervals']
+      - name: source_project_id
+        tests: [not_null]
+      - name: project_name
+        tests: [not_null]
+      - name: project_status_normalised
+        description: "Normalised status across both source systems"
+        tests:
+          - accepted_values:
+              values: ['Active', 'Closed', 'On Hold', 'Unknown']
+
+  - name: fct_tasks
+    description: >
+      Task-level fact table from Teamwork.
+      Grain: one row per task.
+    columns:
+      - name: task_id
+        tests: [unique, not_null]
+      - name: project_id
+        tests: [not_null]
+      - name: task_status
+        tests:
+          - accepted_values:
+              values: ['new', 'in-progress', 'completed', 'reopened']
+
+  - name: dim_users
+    description: >
+      Unified user dimension across Teamwork and MyIntervals.
+      Grain: one row per user per source system.
+    columns:
+      - name: user_key
+        tests: [unique, not_null]
+      - name: source_system
+        tests:
+          - accepted_values:
+              values: ['teamwork', 'myintervals']
