@@ -225,14 +225,6 @@ Separating concerns across layers ensures raw data is always preserved for repro
 - [ ] Add data quality alerting via dbt + Slack webhook
 - [ ] Expand to additional Teamwork endpoints (Notebooks, Files, Risk)
 
----
 
-## Author
-
-**Lakshmi**
-Senior Data Engineer
-[LinkedIn](https://linkedin.com/in/yourprofile) · [GitHub](https://github.com/yourusername) · [Portfolio](https://yoursite.com)
-
----
 
 *Built with Fivetran · Snowflake · dbt*
